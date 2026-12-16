@@ -57,3 +57,12 @@ func Tag(ctx context.Context, key string, value string) {
 	}
 	scope.SetTag(key, value)
 }
+
+// SetContext attaches structured data to the Sentry scope in ctx.
+func SetContext(ctx context.Context, key string, data map[string]any) {
+	scope := scopeFromContext(ctx)
+	if scope == nil {
+		return
+	}
+	scope.SetContext(key, data)
+}
